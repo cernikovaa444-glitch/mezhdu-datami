@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Подбор номеров гостиницы «Между датами» во Владимире."
+    />
+    <title>Заявки гостей — Между датами</title>
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <script src="../vendor/bootstrap.bundle.min.js" defer></script>
+    <script type="module" src="../js/admin-list.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html"
+          ><img
+            src="../assets/img/logo.svg"
+            alt="Между датами"
+            width="172"
+            height="31" /></a
+        ><span class="staff-title">Служебный раздел</span
+        ><a class="quiet-link ms-auto" href="../index.html">На сайт гостиницы</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="container page-section" id="admin-list" hidden>
+        <div class="section-head admin-head">
+          <div>
+            <h1>Заявки гостей</h1>
+            <p>Проверьте новые заявки и откройте нужную, чтобы принять решение.</p>
+          </div>
+          <button class="btn btn-outline-hotel" data-logout type="button">Выйти</button>
+        </div>
+        <div class="admin-tools">
+          <div class="tabs" role="group" aria-label="Фильтр по статусу">
+            <button type="button" data-tab="all" aria-pressed="true">
+              Все <span>4</span>
+            </button>
+            <button type="button" data-tab="new" aria-pressed="false">
+              Новые <span>2</span>
+            </button>
+            <button type="button" data-tab="handled" aria-pressed="false">
+              Обработанные <span>2</span>
+            </button>
+          </div>
+          <input
+            class="form-control request-search"
+            id="request-search"
+            type="search"
+            aria-label="Поиск по номеру или имени"
+            placeholder="Поиск по номеру или имени"
+          />
+        </div>
+        <div class="panel table-panel">
+          <table class="table admin-table">
+            <thead>
+              <tr>
+                <th>Номер</th>
+                <th>Гость</th>
+                <th>Номер гостиницы</th>
+                <th>Даты проживания</th>
+                <th>Гости</th>
+                <th>Статус</th>
+                <th><span class="visually-hidden">Действие</span></th>
+              </tr>
+            </thead>
+            <tbody id="requests">
+              <tr
+                data-seed
+                data-id="МД-024"
+                data-name="Анна К."
+                data-room="Стандарт"
+                data-room-id="standard"
+                data-from="2026-12-12"
+                data-to="2026-12-14"
+                data-guests="2"
+                data-total="7800"
+                data-status="new"
+                data-phone="+7 900 000-00-01"
+                data-email="ann@example.com"
+                data-comment="Планирую приехать после 18:00."
+              >
+                <th scope="row">МД-024</th>
+                <td>Анна К.</td>
+                <td>Стандарт</td>
+                <td>12–14 декабря</td>
+                <td>2</td>
+                <td><span class="status status--new">Новая</span></td>
+                <td><a href="request.html?id=МД-024">Открыть →</a></td>
+              </tr>
+              <tr
+                data-seed
+                data-id="МД-023"
+                data-name="Илья С."
+                data-room="Комфорт"
+                data-room-id="comfort"
+                data-from="2026-12-18"
+                data-to="2026-12-20"
+                data-guests="2"
+                data-total="10800"
+                data-status="new"
+                data-phone="+7 900 000-00-02"
+                data-email="ilya@example.com"
+                data-comment=""
+              >
+                <th scope="row">МД-023</th>
+                <td>Илья С.</td>
+                <td>Комфорт</td>
+                <td>18–20 декабря</td>
+                <td>2</td>
+                <td><span class="status status--new">Новая</span></td>
+                <td><a href="request.html?id=МД-023">Открыть →</a></td>
+              </tr>
+              <tr
+                data-seed
+                data-id="МД-022"
+                data-name="Мария В."
+                data-room="Семейный"
+                data-room-id="family"
+                data-from="2026-12-20"
+                data-to="2026-12-22"
+                data-guests="3"
+                data-total="13800"
+                data-status="confirmed"
+                data-phone="+7 900 000-00-03"
+                data-email="maria@example.com"
+                data-comment="Будем с ребёнком."
+              >
+                <th scope="row">МД-022</th>
+                <td>Мария В.</td>
+                <td>Семейный</td>
+                <td>20–22 декабря</td>
+                <td>3</td>
+                <td><span class="status status--confirmed">Подтверждена</span></td>
+                <td><a href="request.html?id=МД-022">Открыть →</a></td>
+              </tr>
+              <tr
+                data-seed
+                data-id="МД-021"
+                data-name="Алексей Н."
+                data-room="Стандарт"
+                data-room-id="standard"
+                data-from="2026-12-05"
+                data-to="2026-12-06"
+                data-guests="1"
+                data-total="3900"
+                data-status="rejected"
+                data-phone="+7 900 000-00-04"
+                data-email="alex@example.com"
+                data-comment=""
+              >
+                <th scope="row">МД-021</th>
+                <td>Алексей Н.</td>
+                <td>Стандарт</td>
+                <td>5–6 декабря</td>
+                <td>1</td>
+                <td><span class="status status--rejected">Отклонена</span></td>
+                <td><a href="request.html?id=МД-021">Открыть →</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty" id="requests-empty" hidden>
+            <h2>Заявки не найдены</h2>
+            <p>Попробуйте другой запрос или выберите «Все».</p>
+          </div>
+        </div>
+        <p class="list-count" id="request-count" aria-live="polite"></p>
+        <p class="subtle">Заявки сохранены в этом браузере.</p>
+      </section>
+      <template id="request-row"
+        ><tr>
+          <th scope="row" data-column="Номер"></th>
+          <td data-column="Гость"></td>
+          <td data-column="Номер гостиницы"></td>
+          <td data-column="Даты"></td>
+          <td data-column="Гости"></td>
+          <td data-column="Статус"><span class="status"></span></td>
+          <td><a class="quiet-link" href="request.html">Открыть →</a></td>
+        </tr></template
+      >
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Между датами · Служебный раздел</span
+        ><a href="../index.html">На сайт гостиницы</a>
+      </div>
+    </footer>
+  </body>
+</html>

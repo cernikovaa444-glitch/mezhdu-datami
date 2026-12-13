@@ -1,0 +1,149 @@
+@use 'tokens' as t;
+
+.search-form {
+  position: relative;
+}
+.search-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.08fr);
+  gap: 0.65rem;
+}
+.date-field {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.68rem;
+  min-width: 0;
+  min-height: 55px;
+  border: 1px solid t.$field;
+  border-radius: t.$radius;
+  background: t.$paper;
+  text-align: left;
+  color: t.$ink;
+}
+.date-field small {
+  display: block;
+  color: t.$muted;
+  font-size: 0.78rem;
+}
+.date-field strong {
+  display: block;
+  font-size: 0.93rem;
+}
+.guest-field span {
+  width: 100%;
+  min-width: 0;
+}
+.guest-field .form-select {
+  border: 0;
+  min-height: 0;
+  padding: 0.08rem 1.6rem 0.08rem 0;
+  font-size: 0.93rem;
+  font-weight: 600;
+  background-position: right 0.05rem center;
+  background-size: 13px;
+}
+.calendar {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  inset-inline-start: 0;
+  z-index: 9;
+  width: min(340px, 100%);
+  padding: 0.75rem;
+  box-shadow: 0 8px 25px rgba(t.$ink, 0.14);
+}
+.calendar-head,
+.calendar-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+}
+.calendar-head strong {
+  text-transform: capitalize;
+}
+.calendar-head button,
+.calendar-grid button {
+  border: 0;
+  background: transparent;
+  color: t.$ink;
+}
+.calendar-head button {
+  font-size: 1.35rem;
+  border-radius: 0.3rem;
+  width: 36px;
+}
+.calendar-prompt {
+  margin: 0.37rem 0 0.55rem;
+  font-size: 0.86rem;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px 0;
+  text-align: center;
+}
+.calendar-grid > span {
+  color: t.$muted;
+  font-size: 0.74rem;
+}
+.calendar-grid button {
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.calendar-grid button span {
+  min-width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 0.3rem;
+}
+.calendar-grid .in-range {
+  background: t.$range;
+}
+.calendar-grid .start.range {
+  background: linear-gradient(to right, transparent 50%, t.$range 50%);
+}
+.calendar-grid .end {
+  background: linear-gradient(to left, transparent 50%, t.$range 50%);
+}
+.calendar-grid .edge span {
+  background: t.$brand;
+  color: white;
+}
+.calendar-grid button:not(:disabled):hover span,
+.calendar-head button:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px t.$field;
+}
+.calendar button:disabled:not(.btn) {
+  opacity: 0.38;
+  cursor: default;
+}
+.calendar-footer {
+  border-top: 1px solid t.$line;
+  padding-top: 0.55rem;
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+}
+.calendar-footer .btn {
+  font-size: 0.86rem;
+  min-height: 36px;
+}
+@media (max-width: 767px) {
+  .search-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .date-field {
+    padding: 0.37rem 0.5rem;
+    gap: 0.32rem;
+  }
+  .date-field .icon {
+    width: 0.9rem;
+  }
+  .date-field strong {
+    font-size: 0.84rem;
+  }
+}

@@ -1,0 +1,305 @@
+@use 'tokens' as t;
+
+.hero {
+  padding-block: clamp(1.3rem, 3vw, 2.45rem);
+}
+.hero h1 {
+  font-size: clamp(2.7rem, 6.2vw, 5.25rem);
+}
+.hero-copy {
+  color: t.$muted;
+  max-width: 33ch;
+}
+.hero-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.7;
+  object-fit: cover;
+  border-radius: t.$radius;
+  display: block;
+}
+.home-section {
+  border-top: 1px solid t.$line;
+  padding-block: 1.2rem 1.5rem;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+.steps li {
+  display: flex;
+  gap: 0.7rem;
+}
+.steps li > span {
+  font: 1.3rem t.$serif;
+  color: t.$brand;
+}
+.steps h3 {
+  font: 700 1rem t.$sans;
+  margin: 0.1rem 0 0.2rem;
+}
+.steps p {
+  color: t.$muted;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.search-band {
+  background: t.$tint;
+  border-bottom: 1px solid t.$line;
+  padding-block: 1.1rem 1.35rem;
+}
+.filter-box {
+  padding: 0.85rem;
+}
+.filter-box summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.filter-box[open] summary {
+  margin-bottom: 0.7rem;
+}
+.filter-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.filter-title h2 {
+  font: 700 1.05rem t.$sans;
+  margin: 0;
+}
+.filter-part {
+  border-top: 1px solid t.$line;
+  margin-top: 0.6rem;
+  padding-top: 0.7rem;
+  display: block;
+}
+.filter-part legend {
+  font: 700 1rem t.$sans;
+}
+.filter-box .form-check {
+  min-height: 1.8rem;
+}
+.filter-box .input-group {
+  flex-wrap: nowrap;
+}
+.sort {
+  width: auto;
+  max-width: 100%;
+  min-height: 38px;
+}
+.active-tags {
+  margin-top: -0.3rem;
+}
+.summary-action {
+  border-top: 0;
+  margin-top: -1px;
+  border-radius: 0 0 t.$radius t.$radius;
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+.confirmation {
+  max-width: 660px;
+  margin: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.confirmation h1,
+.login h1 {
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+}
+.confirmation .stay-summary {
+  border: 0;
+  padding: 0;
+}
+.confirmation .stay-summary .facts div {
+  grid-template-columns: minmax(0, 1.4fr) minmax(5rem, 1fr);
+}
+.booking-note {
+  margin: 1rem 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid t.$line;
+  border-radius: t.$radius;
+  background: t.$tint;
+  color: t.$ink;
+  font-size: 0.93rem;
+}
+.success-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e5eee5;
+  margin-bottom: 0.65rem;
+}
+.guide-notes {
+  max-width: 65ch;
+  margin-top: 1.35rem;
+}
+.login {
+  width: min(100%, 480px);
+  margin: clamp(0.1rem, 6vw, 4rem) auto;
+  padding: clamp(1rem, 3vw, 2.1rem);
+}
+.login-note {
+  margin: 1rem 0 0;
+  font-size: 0.87rem;
+  color: t.$muted;
+}
+.admin-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.request-search {
+  width: min(100%, 315px);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0.25rem;
+  gap: 0.15rem;
+  background: t.$tint;
+  border-radius: t.$radius;
+}
+.tabs button {
+  border: 1px solid transparent;
+  border-radius: 0.3rem;
+  padding: 0.35rem 0.52rem;
+  background: transparent;
+  color: t.$ink;
+  font-size: 0.88rem;
+}
+.tabs button[aria-pressed='true'] {
+  border-color: t.$line;
+  background: t.$paper;
+  font-weight: 700;
+}
+.table-panel {
+  overflow: hidden;
+}
+.admin-table {
+  margin-bottom: 0;
+  --bs-table-bg: #{t.$paper};
+  --bs-table-color: #{t.$text};
+}
+.admin-table thead th {
+  background: t.$tint;
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+.admin-table td,
+.admin-table th {
+  padding: 0.63rem 0.62rem;
+  overflow-wrap: anywhere;
+}
+.admin-table a {
+  white-space: nowrap;
+}
+.list-count {
+  margin: 0.7rem 0 0.35rem;
+  color: t.$muted;
+}
+.decision-actions {
+  display: grid;
+  gap: 0.55rem;
+}
+.decision-message {
+  margin: 0.7rem 0 0;
+  color: t.$muted;
+}
+.decision-message.field-error {
+  color: t.$error;
+}
+@media (min-width: 992px) {
+  .filter-box summary {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 767px) {
+  .table-panel {
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+  .admin-table thead {
+    display: none;
+  }
+  .admin-table,
+  .admin-table tbody {
+    display: block;
+  }
+  .admin-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1rem 0.7rem;
+    padding: 0.65rem;
+    margin-bottom: 0.6rem;
+    border: 1px solid t.$line;
+    border-radius: t.$radius;
+    background: t.$paper;
+  }
+  .admin-table td,
+  .admin-table th {
+    display: block;
+    padding: 0.1rem;
+    border: 0;
+    box-shadow: none;
+  }
+  .admin-table td[data-column]::before {
+    content: attr(data-column);
+    display: block;
+    font-size: 0.73rem;
+    color: t.$muted;
+  }
+}
+.request-code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+.request-code-row,
+.request-lookup-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.request-code-row {
+  justify-content: flex-end;
+}
+.request-lookup-controls .form-control {
+  flex: 1 1 12rem;
+  width: auto;
+  min-width: 0;
+}
+.request-lookup-controls button {
+  flex: 0 0 auto;
+}
+.request-hint,
+.demo-status-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.88rem;
+}
+.request-result h2 {
+  font-size: 1.25rem;
+}
+.request-result p {
+  margin: 0.5rem 0 0;
+}
+.copy-feedback:empty {
+  display: none;
+}

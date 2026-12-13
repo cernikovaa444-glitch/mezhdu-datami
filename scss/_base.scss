@@ -1,0 +1,205 @@
+@use 'tokens' as t;
+
+[hidden] {
+  display: none !important;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: 400 1rem/1.5 t.$sans;
+  color: t.$text;
+  background: t.$canvas;
+}
+main {
+  flex: 1;
+}
+h1,
+h2,
+h3 {
+  font-family: t.$serif;
+  color: t.$ink;
+  line-height: 1.13;
+}
+h1 {
+  margin: 0.25rem 0 0.65rem;
+  font-size: clamp(2.15rem, 5vw, 3.65rem);
+  letter-spacing: -0.037em;
+}
+h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.024em;
+}
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+p {
+  margin: 0 0 0.75rem;
+}
+a {
+  color: t.$brand;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: t.$ink;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid t.$brand;
+  outline-offset: 3px;
+}
+img {
+  max-width: 100%;
+}
+.icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  vertical-align: -0.2em;
+}
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem;
+  background: t.$paper;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+.site-header {
+  border-bottom: 1px solid t.$line;
+  background: t.$paper;
+}
+.header-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.brand {
+  display: inline-flex;
+  flex: none;
+}
+.brand img {
+  display: block;
+  width: clamp(134px, 15vw, 172px);
+  height: auto;
+}
+.navbar-collapse {
+  min-width: 0;
+}
+.navbar-nav .nav-link {
+  margin: 0 0.2rem;
+  padding: 0.7rem 0.75rem;
+  color: t.$text;
+}
+.navbar-nav .nav-link[aria-current] {
+  color: t.$brand;
+  box-shadow: inset 0 -2px t.$brand;
+  font-weight: 700;
+}
+.navbar-toggler {
+  border-color: t.$line;
+}
+.location,
+.staff-title {
+  color: t.$muted;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.site-footer {
+  background: t.$surface;
+  border-top: 1px solid t.$line;
+  font-size: 0.88rem;
+}
+.footer-inner {
+  min-height: 94px;
+  padding-block: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.footer-inner p {
+  margin: 0.4rem 0 0;
+  color: t.$muted;
+}
+.footer-inner .brand img {
+  width: 136px;
+}
+.footer-inner nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.page-section {
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: 3rem;
+}
+.page-description,
+.subtle {
+  color: t.$muted;
+}
+.eyebrow {
+  color: t.$muted;
+  margin: 0 0 0.65rem;
+  font-size: 0.9rem;
+}
+.quiet-link,
+.back-link {
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.quiet-link:hover,
+.back-link:hover {
+  text-decoration: underline;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.91rem;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.9rem;
+}
+.section-head p {
+  margin: 0;
+  color: t.$muted;
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .site-header .navbar-nav .nav-link {
+    margin-inline: 0;
+    padding-inline: 0.4rem;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 767px) {
+  .header-inner {
+    min-height: 59px;
+  }
+  .navbar-nav .nav-link[aria-current] {
+    box-shadow: none;
+  }
+  .location {
+    display: none;
+  }
+  .staff-title {
+    display: none;
+  }
+}

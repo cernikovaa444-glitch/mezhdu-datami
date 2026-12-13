@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Подбор номеров гостиницы «Между датами» во Владимире."
+    />
+    <title>Статус заявки — Между датами</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="vendor/bootstrap.bundle.min.js" defer></script>
+    <script type="module" src="js/status.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-md container header-inner"
+        aria-label="Основное меню"
+      >
+        <a class="brand" href="index.html"
+          ><img src="assets/img/logo.svg" alt="Между датами" width="172" height="31"
+        /></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#site-nav"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Открыть меню"
+        >
+          <img class="icon" src="assets/icons/menu.svg" alt="" width="18" height="18" />
+        </button>
+        <div class="collapse navbar-collapse" id="site-nav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="rooms.html">Подбор номеров</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="status.html" aria-current="page">Статус заявки</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="guide.html">Как забронировать</a>
+            </li>
+          </ul>
+          <span class="location"
+            ><img class="icon" src="assets/icons/pin.svg" alt="" width="18" height="18" />
+            Владимир</span
+          >
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="container page-section">
+        <section class="panel confirmation">
+          <h1>Статус заявки</h1>
+          <p class="page-description">
+            Введите номер, который вы получили после оформления заявки.
+          </p>
+          <form id="status-search" class="request-lookup" novalidate>
+            <label class="form-label" for="request-code">Номер заявки</label>
+            <div class="request-lookup-controls">
+              <input
+                class="form-control request-code"
+                type="text"
+                id="request-code"
+                name="id"
+                placeholder="Например, 7K9W4H3P5X"
+                aria-describedby="code-hint code-error"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                maxlength="24"
+                required
+              />
+              <button class="btn btn-hotel" type="submit">Проверить статус</button>
+            </div>
+            <p class="subtle request-hint" id="code-hint">Номер состоит из 10 букв и цифр.</p>
+            <p class="field-error" id="code-error" role="alert" hidden></p>
+          </form>
+          <section class="booking-note request-result" id="request-result" aria-live="polite" hidden>
+            <h2>Решение по заявке</h2>
+            <dl class="facts">
+              <div><dt>Номер заявки</dt><dd class="request-code" id="result-code"></dd></div>
+              <div><dt>Статус</dt><dd><span class="status" id="result-status"></span></dd></div>
+            </dl>
+            <p id="result-note"></p>
+          </section>
+          <p class="subtle demo-status-note">
+            В демонстрационной версии проверить можно только заявки,
+            оформленные в этом браузере.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="brand" href="index.html"
+            ><img src="assets/img/logo.svg" alt="Между датами" width="172" height="31"
+          /></a>
+          <p>Гостиница во Владимире</p>
+        </div>
+        <nav aria-label="Меню в подвале">
+          <a href="rooms.html">Подбор номеров</a><a href="guide.html">Как забронировать</a>
+          <a href="status.html">Статус заявки</a>
+        </nav>
+        <a href="admin/login.html">Вход для сотрудников</a>
+      </div>
+    </footer>
+  </body>
+</html>

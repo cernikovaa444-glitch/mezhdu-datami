@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Подбор номеров гостиницы «Между датами» во Владимире."
+    />
+    <title>Оформление заявки — Между датами</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="vendor/bootstrap.bundle.min.js" defer></script>
+    <script type="module" src="js/booking.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <nav
+        class="navbar navbar-expand-md container header-inner"
+        aria-label="Основное меню"
+      >
+        <a class="brand" href="index.html"
+          ><img src="assets/img/logo.svg" alt="Между датами" width="172" height="31"
+        /></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#site-nav"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Открыть меню"
+        >
+          <img class="icon" src="assets/icons/menu.svg" alt="" width="18" height="18" />
+        </button>
+        <div class="collapse navbar-collapse" id="site-nav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="rooms.html" aria-current="page">Подбор номеров</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="status.html">Статус заявки</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="guide.html">Как забронировать</a>
+            </li>
+          </ul>
+          <span class="location"
+            ><img class="icon" src="assets/icons/pin.svg" alt="" width="18" height="18" />
+            Владимир</span
+          >
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="container page-section">
+        <a class="back-link" id="back-room" href="rooms.html"
+          ><img class="icon" src="assets/icons/back.svg" alt="" width="18" height="18" /> К
+          номеру</a
+        >
+        <h1>Оформление заявки</h1>
+        <p class="page-description">
+          Проверьте даты и укажите контакты для предварительной заявки.
+        </p>
+        <div class="panel empty" id="page-error" role="alert" hidden></div>
+        <div class="row g-4" id="booking-page" hidden>
+          <div class="col-lg-7">
+            <section class="panel form-panel">
+              <h2>Контактные данные</h2>
+              <form id="booking-form" class="stack-form" novalidate>
+                <div>
+                  <label class="form-label" for="name">Имя гостя</label
+                  ><input
+                    id="name"
+                    name="name"
+                    class="form-control"
+                    required
+                    autocomplete="name"
+                    maxlength="80"
+                    placeholder="Например, Анна"
+                    aria-describedby="name-error"
+                  />
+                  <p id="name-error" class="field-error" hidden>
+                    Укажите имя: от 2 до 80 символов.
+                  </p>
+                </div>
+                <div>
+                  <label class="form-label" for="phone">Телефон</label
+                  ><input
+                    id="phone"
+                    name="phone"
+                    class="form-control"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    maxlength="32"
+                    placeholder="+7 900 000-00-00"
+                    aria-describedby="phone-error"
+                  />
+                  <p id="phone-error" class="field-error" hidden>
+                    Укажите от 10 до 15 цифр номера телефона.
+                  </p>
+                </div>
+                <div>
+                  <label class="form-label" for="email">Электронная почта</label
+                  ><input
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    maxlength="120"
+                    placeholder="anna@example.com"
+                    aria-describedby="email-error"
+                  />
+                  <p id="email-error" class="field-error" hidden>
+                    Укажите адрес электронной почты, например anna@example.com.
+                  </p>
+                </div>
+                <div>
+                  <label class="form-label" for="comment"
+                    >Комментарий к заявке <span class="optional">необязательно</span></label
+                  ><textarea
+                    id="comment"
+                    name="comment"
+                    class="form-control"
+                    rows="3"
+                    maxlength="400"
+                    placeholder="Например, во сколько планируете приехать"
+                    aria-describedby="comment-error"
+                  ></textarea>
+                  <p id="comment-error" class="field-error" hidden>
+                    Комментарий должен быть не длиннее 400 символов.
+                  </p>
+                </div>
+                <p class="subtle">
+                  <img
+                    class="icon"
+                    src="assets/icons/lock.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                  />
+                  Номер не бронируется при заполнении формы.
+                </p>
+                <p class="field-error" id="booking-error" role="alert" hidden></p>
+                <button class="btn btn-hotel align-self-start" type="submit">
+                  Сформировать заявку
+                  <img
+                    class="icon"
+                    src="assets/icons/arrow.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                  />
+                </button>
+              </form>
+            </section>
+          </div>
+          <div class="col-lg-5">
+            <aside class="panel stay-summary">
+              <h2>Ваша заявка</h2>
+              <div class="stay-room" data-stay-room hidden>
+                <img alt="" width="78" height="57" />
+                <div>
+                  <strong data-room-title></strong>
+                  <p data-room-meta></p>
+                </div>
+              </div>
+              <dl class="facts">
+                <div>
+                  <dt>Заезд</dt>
+                  <dd data-from></dd>
+                </div>
+                <div>
+                  <dt>Выезд</dt>
+                  <dd data-to></dd>
+                </div>
+                <div>
+                  <dt>Гости</dt>
+                  <dd data-guests></dd>
+                </div>
+              </dl>
+              <div class="total-row">
+                <div><strong data-nights></strong><small data-price></small></div>
+                <strong data-stay-total></strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="brand" href="index.html"
+            ><img src="assets/img/logo.svg" alt="Между датами" width="172" height="31"
+          /></a>
+          <p>Гостиница во Владимире</p>
+        </div>
+        <nav aria-label="Меню в подвале">
+          <a href="rooms.html">Подбор номеров</a><a href="guide.html">Как забронировать</a>
+          <a href="status.html">Статус заявки</a>
+        </nav>
+        <a href="admin/login.html">Вход для сотрудников</a>
+      </div>
+    </footer>
+  </body>
+</html>

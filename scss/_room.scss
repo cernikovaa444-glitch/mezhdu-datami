@@ -1,0 +1,153 @@
+@use 'tokens' as t;
+
+.room-layout {
+  display: grid;
+  grid-template-areas: 'gallery' 'summary' 'about';
+  gap: clamp(1.3rem, 3vw, 2rem);
+}
+.room-gallery {
+  grid-area: gallery;
+  min-width: 0;
+}
+.room-summary {
+  grid-area: summary;
+  align-self: start;
+  min-width: 0;
+}
+.room-about {
+  grid-area: about;
+  min-width: 0;
+}
+.room-about p {
+  max-width: 64ch;
+}
+
+.gallery-stage {
+  position: relative;
+}
+.detail-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.51;
+  object-fit: cover;
+  border-radius: t.$radius;
+  background-color: t.$tint;
+}
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid t.$line;
+  border-radius: 50%;
+  background: t.$paper;
+}
+.gallery-arrow:hover {
+  background: t.$tint;
+}
+.gallery-previous {
+  left: 0.65rem;
+
+  .icon {
+    transform: rotate(90deg);
+  }
+}
+.gallery-next {
+  right: 0.65rem;
+
+  .icon {
+    transform: rotate(-90deg);
+  }
+}
+.gallery-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-block: 0.55rem 0.65rem;
+  color: t.$muted;
+  font-size: 0.9rem;
+}
+#gallery-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.gallery-thumbs {
+  display: flex;
+  gap: 0.45rem;
+}
+.gallery-thumb {
+  width: min(27%, 100px);
+  min-height: 44px;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: t.$radius;
+  background: transparent;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.51;
+    object-fit: cover;
+    border-radius: 0.25rem;
+  }
+}
+.gallery-thumb:hover {
+  border-color: t.$field;
+}
+.gallery-thumb[aria-pressed='true'] {
+  border-color: t.$brand;
+}
+.gallery-arrow:focus-visible,
+.gallery-thumb:focus-visible {
+  outline: 2px solid t.$brand;
+  outline-offset: 3px;
+}
+.gallery-arrow:focus-visible {
+  box-shadow: 0 0 0 3px t.$paper;
+}
+
+.room-specs {
+  margin-top: 1.35rem;
+}
+.room-amenities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  column-gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid t.$line;
+  }
+
+  .icon {
+    flex-shrink: 0;
+  }
+}
+.room-related {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid t.$line;
+}
+.related-rooms {
+  max-width: 52.5rem;
+}
+
+@media (min-width: 992px) {
+  .room-layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: 'gallery summary' 'about summary';
+  }
+}
